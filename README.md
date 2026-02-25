@@ -106,15 +106,19 @@ gator unfollow "https://blog.boot.dev/index.xml"
 ```
 
 - Start feed aggregation (example: every 30 seconds):
+  - To stop `agg`:
+    - **macOS:** press `Control + C`
+    - **Linux:** press `Ctrl + C`
+    - **Windows:** press `Ctrl + C`
 
 ```bash
 gator agg 30s
 ```
 
-- Browse recent posts:
+- Browse recent posts: (example: return 3 posts)
 
 ```bash
-gator browse
+gator browse 3
 ```
 
 - Show all feeds:

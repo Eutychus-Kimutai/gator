@@ -9,6 +9,7 @@ import (
 	"html"
 	"io"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/Eutychus-Kimutai/gator/internal/database"
@@ -122,7 +123,15 @@ func aggFunc(s *state, cmd command) error {
 }
 
 func browseFeed(s *state, cmd command) error {
-	posts, err := s.db.GetPosts(context.Background(), 3)
+	if len(cmd.Args) != 3 {
+		return errors.New("not enough arguments to call browse")
+	}
+	// check that the cmd.Args[2] is a valid number
+	numPosts, err := strconv.Atoi(cmd.Args[2])
+	if err != nil {
+		return errors.New("invalid number argument")
+	}
+	posts, err := s.db.GetPosts(context.Background(), int32(numPosts))
 	if err != nil {
 		return err
 	}
